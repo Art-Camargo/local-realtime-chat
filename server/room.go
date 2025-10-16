@@ -1,12 +1,23 @@
 package server
 
-import "net"
+import (
+	"net"
+	"sync"
+)
 
 type Room struct {
 	clients []net.Conn;
 	clients_count int;
 	key string;
+	mutex sync.Mutex;
 }
+
+
+func RunRoomForever(r *Room) {
+	for {
+		// keep the room alive
+	}
+} 
 
 func CreateRoom(key string) *Room {
 	return &Room{
@@ -14,6 +25,10 @@ func CreateRoom(key string) *Room {
 		clients_count: 0,
 		key: key,
 	}
+}
+
+func GenerateRoomKey(index int) string {
+	return "room_" + string(rune(index)) + "_key";
 }
 
 func (r *Room) GetKey() string {
