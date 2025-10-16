@@ -13,12 +13,6 @@ type Room struct {
 	mutex sync.Mutex;
 }
 
-func RunRoomForever(r *Room) {
-	// Esta função agora só gerencia o ciclo de vida da sala
-	// As mensagens são tratadas por goroutines individuais por cliente
-	select {} // Mantém a goroutine viva
-}
-
 func (r *Room) HandleClient(client net.Conn, identifier string) {
 	defer func() {
 		r.RemoveClient(client)

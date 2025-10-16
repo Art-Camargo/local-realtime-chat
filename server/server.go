@@ -16,7 +16,6 @@ func Run(number_of_rooms int) {
 		room_key := GenerateRoomKey(65 + i);
 		room := CreateRoom(room_key);
 		rooms[i] = room;
-		go RunRoomForever(room);
 	}
 
 	for {
