@@ -2,7 +2,8 @@ package main
 
 import "chat/server"
 
+const number_of_rooms = 5;
+
 func main() {
-	number_of_rooms := 5;
 	server.Run(number_of_rooms)
 }
