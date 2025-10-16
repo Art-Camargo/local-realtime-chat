@@ -12,10 +12,17 @@ type Room struct {
 	mutex sync.Mutex;
 }
 
-
 func RunRoomForever(r *Room) {
 	for {
-		// keep the room alive
+		buffer := make([]byte, 1024);
+		for _, client := range r.GetClients() {
+			n, err := client.Read(buffer);
+			if err != nil {
+				continue;
+			}
+			message := string(buffer[:n]);
+			r.BroadcastMessage(client, message);
+		}
 	}
 } 
 
@@ -39,3 +46,12 @@ func (r *Room) GetClients() []net.Conn {
 	return r.clients;
 }
 
+func (r *Room) BroadcastMessage(sender net.Conn, message string) {
+	r.mutex.Lock();
+	defer r.mutex.Unlock();
+	for _, client := range r.clients {
+		if client != sender {
+			client.Write([]byte(message));
+		}
+	}
+}

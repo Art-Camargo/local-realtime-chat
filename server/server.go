@@ -5,13 +5,13 @@ import (
 )
 
 func Run(number_of_rooms int) {
-	conn, _err := net.Listen("tcp", ":8080");
+	conn, _err := net.Listen("tcp", ":8000");
 	if _err != nil {
 		panic(_err);
 	}
 	defer conn.Close();
 	rooms := make([]*Room, number_of_rooms);
-	for i := 0; i < number_of_rooms; i++ {
+	for i := range number_of_rooms {
 		room_key := GenerateRoomKey(i);
 		room := CreateRoom(room_key);
 		rooms[i] = room;
@@ -43,9 +43,10 @@ func Run(number_of_rooms int) {
 			continue;
 		}
 
-		
-		
-
-		
+		selected_room.mutex.Lock();
+		selected_room.clients = append(selected_room.clients, client);
+		selected_room.clients_count += 1;
+		selected_room.mutex.Unlock();
+		client.Write([]byte("Conectado à sala " + room_key + "\n"));	
 	}
 }
